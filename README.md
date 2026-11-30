@@ -24,6 +24,7 @@ and machine learning models tested the way a trader would use them: only on late
 <a href="#the-question">Question</a> &nbsp;·&nbsp;
 <a href="#what-i-found">Findings</a> &nbsp;·&nbsp;
 <a href="#how-it-works">Pipeline</a> &nbsp;·&nbsp;
+<a href="#interactive-demo">Demo</a> &nbsp;·&nbsp;
 <a href="#engineering-highlights">Engineering</a> &nbsp;·&nbsp;
 <a href="#run-it">Run it</a> &nbsp;·&nbsp;
 <a href="#limitations">Limitations</a> &nbsp;·&nbsp;
@@ -120,6 +121,19 @@ Fama-French factors ──► market_factors │       purchase_events (one row 
 - **Backtest.** Buy the model's top 10% (threshold set on validation), hold 60 days, equal weight, 0.1% cost each way;
   Fama-French three-factor alpha with HAC standard errors.
 
+## Interactive demo
+
+A Streamlit app to browse every purchase with its model score and what the stock did next, look up any ticker,
+and explore the event study, benchmarks, model and backtest interactively. It reads a 4 MB snapshot
+(`app/data/events.parquet`) and the result tables, so it runs without the database:
+
+```bash
+pip install -r app/requirements.txt
+streamlit run app/streamlit_app.py
+```
+
+<p align="center"><img src="docs/demo.png" width="85%" alt="Insider Purchase Explorer demo"></p>
+
 ## Engineering highlights
 
 - **Staging → normalized ETL in SQL.** Raw files load with `COPY` into all-text staging tables; `INSERT … SELECT`
@@ -136,7 +150,7 @@ Fama-French factors ──► market_factors │       purchase_events (one row 
 - **Tests.** 25 pytest tests: hand-computed unit tests (trading-day alignment over weekends and holidays, returns,
   Sharpe, drawdown, split reversal, title regexes, recovery of known factor loadings) plus 10 SQL data checks against
   the real database.
-- **One command.** `run_all.py` runs all 20 steps in order and can resume from any step; every number in the reports
+- **One command.** `run_all.py` runs all 21 steps in order and can resume from any step; every number in the reports
   is read from `reports/stats.json`, which the pipeline writes.
 
 ## Run it
@@ -151,7 +165,6 @@ export SEC_USER_AGENT="Your Name you@example.com"   # the SEC requires a contact
 .venv/bin/python run_all.py               # everything (the downloads take a while)
 .venv/bin/python run_all.py --from train  # resume from any step
 .venv/bin/python -m pytest -q tests       # unit tests + SQL data checks
-.venv/bin/streamlit run app/streamlit_app.py
 ```
 
 **Data sources** (all free):
@@ -175,7 +188,7 @@ soffice --headless --convert-to pdf --outdir .. ../Final_Report.docx   # optiona
 | `src/event_study.py`, `src/robustness.py`, `src/ff_benchmark.py`, `src/eda.py` | Event study, benchmarks, charts |
 | `src/train.py`, `src/model_extras.py`, `src/backtest.py` | Models, calibration and feature sets, backtest |
 | `tests/` | Unit tests and SQL data checks |
-| `app/streamlit_app.py` | Interactive explorer of purchases and model scores |
+| `app/streamlit_app.py`, `app/data/` | Interactive demo and its data snapshot (`src/export_snapshot.py`) |
 | `reports/` | Result tables, figures, `RESULTS.md`, final report |
 
 ## Limitations

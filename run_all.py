@@ -31,6 +31,7 @@ STEPS = [
     ("backtest", [PY, "src/backtest.py"]),
     ("schema_diagram", [PY, "src/schema_diagram.py"]),
     ("report_stats", [PY, "src/report_stats.py"]),
+    ("app_snapshot", [PY, "src/export_snapshot.py"]),
 ]
 
 

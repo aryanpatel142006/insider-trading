@@ -114,6 +114,11 @@ def main():
     with pd.option_context("display.float_format", "{:.4f}".format, "display.width", 160):
         print(res.to_string(index=False))
 
+    curves = pd.DataFrame({name: (1 + r).cumprod() for name, r in [
+        ("Model top 10%", p_model), ("All insider purchases", p_all),
+        ("SPY buy and hold", spy_r.fillna(0.0))]}, index=calendar)
+    curves.rename_axis("trade_date").to_csv(REPORTS / "backtest_equity.csv")
+
     fig, ax = plt.subplots(figsize=(8, 4.5))
     for name, r in [("Model top 10%", p_model), ("All insider purchases", p_all),
                     ("SPY buy and hold", spy_r.fillna(0.0))]:
