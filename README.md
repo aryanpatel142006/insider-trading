@@ -11,7 +11,9 @@ A PostgreSQL pipeline turns 5 million raw Form 4 transactions into 253,055 clean
 16.5 million daily prices. An event study measures what happens after each purchase against two benchmarks, and
 three machine learning models are tested the way a trader would use them: only on later years, after trading costs.
 
-<!-- LIVE_DEMO_BADGE -->
+<a href="https://insider-purchases.streamlit.app"><img src="https://img.shields.io/badge/%E2%96%B6%20%20Live%20demo-1f6feb?style=for-the-badge" alt="Live demo" height="36"></a>
+&nbsp;
+<a href="reports/Final_Report.pdf"><img src="https://img.shields.io/badge/Read%20the%20report-57606a?style=for-the-badge" alt="Read the report" height="36"></a>
 
 ![Python](https://img.shields.io/badge/Python_3.12-3776ab?logo=python&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_16-4169e1?logo=postgresql&logoColor=white)
@@ -88,7 +90,8 @@ picked on 2020–2021, and the 2022–2025 test years are scored once.
 
 ## Try the demo
 
-<!-- LIVE_DEMO_LINK -->
+**Live:** [insider-purchases.streamlit.app](https://insider-purchases.streamlit.app)
+
 An interactive Streamlit app: browse every purchase with its model score and what the stock did next, look up any
 ticker, and explore the event study, benchmarks, model and backtest. It reads a 4 MB snapshot
 (`app/data/events.parquet`) and the result tables, so it runs without the database.
