@@ -1,0 +1,14 @@
+.venv/
+data/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+reports/build/node_modules/
+
+# course submission copies and paperwork
+submission/
+reports/*.docx
+reports/Interim_Report.pdf
+reports/Individual_Contribution.*
+reports/build/build_individual.js

@@ -1,0 +1,3828 @@
+{
+  "staging_submissions": 3325041,
+  "staging_owners": 3611222,
+  "staging_transactions": 4960462,
+  "companies": 13862,
+  "insiders": 178161,
+  "filings": 3027657,
+  "amendments": 66028,
+  "filing_owners": 3270195,
+  "transactions": 4577261,
+  "purchase_transactions": 528311,
+  "purchase_events": 253055,
+  "event_tickers": 9334,
+  "price_tickers": 5157,
+  "price_rows": 16509881,
+  "trading_days": 4499,
+  "market_factors": 4716,
+  "public_tables": 12,
+  "staging_tables": 4,
+  "events_with_prices": 151171,
+  "events_with_outcome": 151171,
+  "feature_rows": 151097,
+  "checks": [
+    [
+      "duplicate accession numbers in filings",
+      0
+    ],
+    [
+      "transactions pointing to a missing filing",
+      0
+    ],
+    [
+      "events with more than one row per filing",
+      0
+    ],
+    [
+      "events filed before their trade date",
+      0
+    ],
+    [
+      "non-positive prices",
+      0
+    ],
+    [
+      "entry date not after filing date (look-ahead)",
+      0
+    ],
+    [
+      "exit date not after entry date",
+      0
+    ],
+    [
+      "insider track record uses an outcome not yet known (leakage)",
+      0
+    ],
+    [
+      "stock features dated after the filing (leakage)",
+      0
+    ],
+    [
+      "every SPY trading day has a market factor row (through factor end)",
+      0
+    ]
+  ],
+  "table_sizes": [
+    [
+      "price_stats",
+      "2241 MB"
+    ],
+    [
+      "daily_prices",
+      "1602 MB"
+    ],
+    [
+      "transactions",
+      "973 MB"
+    ],
+    [
+      "nonderiv_trans",
+      "587 MB"
+    ],
+    [
+      "filing_owners",
+      "438 MB"
+    ],
+    [
+      "filings",
+      "415 MB"
+    ],
+    [
+      "submission",
+      "394 MB"
+    ],
+    [
+      "reporting_owner",
+      "383 MB"
+    ],
+    [
+      "purchase_events",
+      "68 MB"
+    ],
+    [
+      "event_features",
+      "57 MB"
+    ],
+    [
+      "event_labels",
+      "19 MB"
+    ],
+    [
+      "insiders",
+      "14 MB"
+    ],
+    [
+      "model_predictions",
+      "4440 kB"
+    ],
+    [
+      "companies",
+      "1328 kB"
+    ],
+    [
+      "company_tickers",
+      "800 kB"
+    ],
+    [
+      "market_factors",
+      "472 kB"
+    ],
+    [
+      "trading_days",
+      "432 kB"
+    ]
+  ],
+  "db_size": "7206 MB",
+  "filter_steps": [
+    [
+      "events with prices and a 60-day outcome",
+      151097
+    ],
+    [
+      "entry price >= $2",
+      130677
+    ],
+    [
+      "reported price within 0.5x-2x of market close",
+      127933
+    ],
+    [
+      "at least 6 months of price history",
+      121768
+    ]
+  ],
+  "splits": {
+    "train": 69008,
+    "test": 34038,
+    "val": 15156,
+    "purged": 3566
+  },
+  "date_range": [
+    "2010-01-04",
+    "2025-12-31"
+  ],
+  "event_study_tests": [
+    {
+      "group": "All purchases",
+      "n": 121768,
+      "mean_abn_ret": 0.002096493154952321,
+      "median_abn_ret": -0.011049720194879598,
+      "winsorized_mean": -0.0020292354476887033,
+      "share_beat_market": 0.46246961434859735,
+      "t_stat": 3.1276318957538365,
+      "p_value": 0.0017626224156469942,
+      "months": 192,
+      "monthly_t_stat": 0.1530835365153065,
+      "monthly_p_value": 0.8784940041334521
+    },
+    {
+      "group": "Role: CEO",
+      "n": 18702,
+      "mean_abn_ret": -0.0009622893245250196,
+      "median_abn_ret": -0.020778457564264108,
+      "winsorized_mean": -0.0056579406476775255,
+      "share_beat_market": 0.4425729868463266,
+      "t_stat": -0.5055136527347979,
+      "p_value": 0.6132040695198667,
+      "months": 192,
+      "monthly_t_stat": -0.19212560872035006,
+      "monthly_p_value": 0.8478479259735022
+    },
+    {
+      "group": "Role: CFO",
+      "n": 6746,
+      "mean_abn_ret": 0.01322731952771747,
+      "median_abn_ret": -0.006829420283544052,
+      "winsorized_mean": 0.008563086997921892,
+      "share_beat_market": 0.4782093092202787,
+      "t_stat": 4.245561781927428,
+      "p_value": 2.2097232903895902e-05,
+      "months": 192,
+      "monthly_t_stat": 1.5361311433961329,
+      "monthly_p_value": 0.12616109565620653
+    },
+    {
+      "group": "Role: Other officer",
+      "n": 21062,
+      "mean_abn_ret": 0.004183462457058362,
+      "median_abn_ret": -0.008575334891616215,
+      "winsorized_mean": -0.0005641844517156186,
+      "share_beat_market": 0.4676194093628335,
+      "t_stat": 2.6884878972217416,
+      "p_value": 0.0071832898034287496,
+      "months": 192,
+      "monthly_t_stat": -0.3659206843985642,
+      "monthly_p_value": 0.7148292228289174
+    },
+    {
+      "group": "Role: Director only",
+      "n": 55806,
+      "mean_abn_ret": 0.0024386117489347933,
+      "median_abn_ret": -0.009445346881595873,
+      "winsorized_mean": -0.000998101220289116,
+      "share_beat_market": 0.4657205318424542,
+      "t_stat": 2.668089372255196,
+      "p_value": 0.007630599823587863,
+      "months": 192,
+      "monthly_t_stat": 0.38516522481766075,
+      "monthly_p_value": 0.7005435864398724
+    },
+    {
+      "group": "Role: 10% owner only",
+      "n": 12015,
+      "mean_abn_ret": 0.003292082544334481,
+      "median_abn_ret": -0.017408827079958167,
+      "winsorized_mean": -0.0032706514868012866,
+      "share_beat_market": 0.44660840615896796,
+      "t_stat": 1.184657014626596,
+      "p_value": 0.2361765191247906,
+      "months": 192,
+      "monthly_t_stat": 0.8914874135470153,
+      "monthly_p_value": 0.37378941072743427
+    },
+    {
+      "group": "Cluster: alone",
+      "n": 51889,
+      "mean_abn_ret": 0.003502865595501901,
+      "median_abn_ret": -0.012015534294731012,
+      "winsorized_mean": -0.0004205660483637065,
+      "share_beat_market": 0.4595964462602864,
+      "t_stat": 3.273347319764883,
+      "p_value": 0.0010635128428058765,
+      "months": 192,
+      "monthly_t_stat": 1.0184356649006405,
+      "monthly_p_value": 0.3097592476471395
+    },
+    {
+      "group": "Cluster: +1 other",
+      "n": 22763,
+      "mean_abn_ret": 0.00010514046622342007,
+      "median_abn_ret": -0.013678468585493153,
+      "winsorized_mean": -0.0031126675941043113,
+      "share_beat_market": 0.45297192812898124,
+      "t_stat": 0.06827096177358387,
+      "p_value": 0.9455705389960338,
+      "months": 192,
+      "monthly_t_stat": -0.7785308503028432,
+      "monthly_p_value": 0.437219541919424
+    },
+    {
+      "group": "Cluster: +2 or more",
+      "n": 47116,
+      "mean_abn_ret": 0.0015097264872780468,
+      "median_abn_ret": -0.008967832575915158,
+      "winsorized_mean": -0.0035212548498089443,
+      "share_beat_market": 0.47022242974785633,
+      "t_stat": 1.4673611785487322,
+      "p_value": 0.14228450426037798,
+      "months": 192,
+      "monthly_t_stat": -0.41450124715714903,
+      "monthly_p_value": 0.6789722034691158
+    },
+    {
+      "group": "Liquidity: Q1 smallest",
+      "n": 24196,
+      "mean_abn_ret": -0.01906601420152521,
+      "median_abn_ret": -0.02380694958744234,
+      "winsorized_mean": -0.02142864755642787,
+      "share_beat_market": 0.4243263349313936,
+      "t_stat": -13.126148581319285,
+      "p_value": 3.176040901688453e-39,
+      "months": 192,
+      "monthly_t_stat": -3.937221536581211,
+      "monthly_p_value": 0.00011542319259564375
+    },
+    {
+      "group": "Liquidity: Q2",
+      "n": 24195,
+      "mean_abn_ret": 0.0028486780785638485,
+      "median_abn_ret": -0.010148707343741958,
+      "winsorized_mean": -0.0010138886259078775,
+      "share_beat_market": 0.4598884066955983,
+      "t_stat": 1.973509051870802,
+      "p_value": 0.04844895530025192,
+      "months": 192,
+      "monthly_t_stat": 1.0517282816639526,
+      "monthly_p_value": 0.29425301785925806
+    },
+    {
+      "group": "Liquidity: Q3",
+      "n": 24196,
+      "mean_abn_ret": 0.011554912127520963,
+      "median_abn_ret": -0.0026535702170844555,
+      "winsorized_mean": 0.007409139621680045,
+      "share_beat_market": 0.49016366341544054,
+      "t_stat": 8.520210247232901,
+      "p_value": 1.6840890642121116e-17,
+      "months": 192,
+      "monthly_t_stat": 1.2748161377282998,
+      "monthly_p_value": 0.20392295261389032
+    },
+    {
+      "group": "Liquidity: Q4",
+      "n": 24195,
+      "mean_abn_ret": 0.0005545254398140318,
+      "median_abn_ret": -0.01305628339880549,
+      "winsorized_mean": -0.004264717454854466,
+      "share_beat_market": 0.4561686298822071,
+      "t_stat": 0.3470493401031037,
+      "p_value": 0.7285572701011069,
+      "months": 192,
+      "monthly_t_stat": 0.6930974817540246,
+      "monthly_p_value": 0.48909030049760527
+    },
+    {
+      "group": "Liquidity: Q5 largest",
+      "n": 24196,
+      "mean_abn_ret": 0.016883007410297187,
+      "median_abn_ret": -0.004124645131080684,
+      "winsorized_mean": 0.010732104921599997,
+      "share_beat_market": 0.48755992726070424,
+      "t_stat": 10.295356786158226,
+      "p_value": 8.319979455516273e-25,
+      "months": 192,
+      "monthly_t_stat": 1.6160631081400438,
+      "monthly_p_value": 0.10773119029062841
+    },
+    {
+      "group": "Purchase size: Q1 smallest",
+      "n": 24354,
+      "mean_abn_ret": -0.004301864418360326,
+      "median_abn_ret": -0.011049720194879598,
+      "winsorized_mean": -0.0066188999269464754,
+      "share_beat_market": 0.4626344748295968,
+      "t_stat": -3.7541109270844295,
+      "p_value": 0.00017436205036547162,
+      "months": 192,
+      "monthly_t_stat": -1.0674151422326317,
+      "monthly_p_value": 0.287131709679476
+    },
+    {
+      "group": "Purchase size: Q2",
+      "n": 24353,
+      "mean_abn_ret": 0.0016183900287794575,
+      "median_abn_ret": -0.010265252092401367,
+      "winsorized_mean": -0.0021711338083159324,
+      "share_beat_market": 0.4610520264443806,
+      "t_stat": 1.11218048934891,
+      "p_value": 0.2660715341807296,
+      "months": 192,
+      "monthly_t_stat": 0.2797696873290324,
+      "monthly_p_value": 0.7799569533309558
+    },
+    {
+      "group": "Purchase size: Q3",
+      "n": 24427,
+      "mean_abn_ret": 0.005501915414367456,
+      "median_abn_ret": -0.0108082456037073,
+      "winsorized_mean": 0.0009690464530622543,
+      "share_beat_market": 0.4634216236132149,
+      "t_stat": 3.544129542022973,
+      "p_value": 0.0003946470611861491,
+      "months": 192,
+      "monthly_t_stat": 0.9334058391594849,
+      "monthly_p_value": 0.35178893374155706
+    },
+    {
+      "group": "Purchase size: Q4",
+      "n": 24280,
+      "mean_abn_ret": 0.0035228328557785115,
+      "median_abn_ret": -0.011188182891234688,
+      "winsorized_mean": -0.0007779350980019636,
+      "share_beat_market": 0.46247940691927514,
+      "t_stat": 2.2074615095981875,
+      "p_value": 0.027291150285237598,
+      "months": 192,
+      "monthly_t_stat": 0.007191020749459191,
+      "monthly_p_value": 0.9942699502168463
+    },
+    {
+      "group": "Purchase size: Q5 largest",
+      "n": 24354,
+      "mean_abn_ret": 0.004135298620393337,
+      "median_abn_ret": -0.012414181702914084,
+      "winsorized_mean": -0.0013650614973340915,
+      "share_beat_market": 0.4627576578796091,
+      "t_stat": 2.451951719949614,
+      "p_value": 0.01421534224113835,
+      "months": 192,
+      "monthly_t_stat": 0.566476452369115,
+      "monthly_p_value": 0.5717349626366838
+    },
+    {
+      "group": "Year: 2010",
+      "n": 5482,
+      "mean_abn_ret": 0.015819506869378507,
+      "median_abn_ret": 0.0018050566202078011,
+      "winsorized_mean": 0.014063288479151483,
+      "share_beat_market": 0.5054724553082817,
+      "t_stat": 7.251566045475129,
+      "p_value": 4.692029433775707e-13,
+      "months": 12,
+      "monthly_t_stat": 2.4490678972515885,
+      "monthly_p_value": 0.032299143780480905
+    },
+    {
+      "group": "Year: 2011",
+      "n": 7079,
+      "mean_abn_ret": 0.017514198016194863,
+      "median_abn_ret": 0.0077290218385956955,
+      "winsorized_mean": 0.016027008700432097,
+      "share_beat_market": 0.5290295239440599,
+      "t_stat": 8.571694789497565,
+      "p_value": 1.2386682870162607e-17,
+      "months": 12,
+      "monthly_t_stat": 3.1249478408834586,
+      "monthly_p_value": 0.009664332791378152
+    },
+    {
+      "group": "Year: 2012",
+      "n": 6505,
+      "mean_abn_ret": 0.021660619083410652,
+      "median_abn_ret": 0.004603771713780347,
+      "winsorized_mean": 0.020562388410733927,
+      "share_beat_market": 0.5223674096848578,
+      "t_stat": 10.72927985186678,
+      "p_value": 1.2378799892470638e-26,
+      "months": 12,
+      "monthly_t_stat": 2.600363886361886,
+      "monthly_p_value": 0.024677977340955174
+    },
+    {
+      "group": "Year: 2013",
+      "n": 5475,
+      "mean_abn_ret": 0.016434031366005065,
+      "median_abn_ret": -0.01082701916721529,
+      "winsorized_mean": 0.013035242789297739,
+      "share_beat_market": 0.4582648401826484,
+      "t_stat": 6.497822137661846,
+      "p_value": 8.870319850452947e-11,
+      "months": 12,
+      "monthly_t_stat": 1.3254781192814749,
+      "monthly_p_value": 0.21188234787583368
+    },
+    {
+      "group": "Year: 2014",
+      "n": 6093,
+      "mean_abn_ret": -0.011387900118133088,
+      "median_abn_ret": -0.020618640924180864,
+      "winsorized_mean": -0.01258963999052485,
+      "share_beat_market": 0.3932381421303135,
+      "t_stat": -5.616759875616504,
+      "p_value": 2.0317199083647673e-08,
+      "months": 12,
+      "monthly_t_stat": -1.9836597842862405,
+      "monthly_p_value": 0.07281226984794746
+    },
+    {
+      "group": "Year: 2015",
+      "n": 7526,
+      "mean_abn_ret": -0.015998290952734518,
+      "median_abn_ret": -0.007661680022760575,
+      "winsorized_mean": -0.01853001662257702,
+      "share_beat_market": 0.46864204092479406,
+      "t_stat": -8.248104971456069,
+      "p_value": 1.883414939011714e-16,
+      "months": 12,
+      "monthly_t_stat": -1.5488271461781349,
+      "monthly_p_value": 0.14969708576025811
+    },
+    {
+      "group": "Year: 2016",
+      "n": 7123,
+      "mean_abn_ret": 0.03389612242088693,
+      "median_abn_ret": 0.024141230207952447,
+      "winsorized_mean": 0.029465817901764352,
+      "share_beat_market": 0.5941316860873228,
+      "t_stat": 14.250139463342066,
+      "p_value": 1.878059117163605e-45,
+      "months": 12,
+      "monthly_t_stat": 3.5038212534238147,
+      "monthly_p_value": 0.004936977851102014
+    },
+    {
+      "group": "Year: 2017",
+      "n": 6300,
+      "mean_abn_ret": -0.019632585017237955,
+      "median_abn_ret": -0.025822403389889892,
+      "winsorized_mean": -0.02112129480692858,
+      "share_beat_market": 0.4023809523809524,
+      "t_stat": -9.0516916198651,
+      "p_value": 1.8450935058671407e-19,
+      "months": 12,
+      "monthly_t_stat": -4.652972019190179,
+      "monthly_p_value": 0.0007016838666497125
+    },
+    {
+      "group": "Year: 2018",
+      "n": 9988,
+      "mean_abn_ret": 0.02555999929411632,
+      "median_abn_ret": 0.02401112765264668,
+      "winsorized_mean": 0.023831302687009236,
+      "share_beat_market": 0.5713856627953544,
+      "t_stat": 14.764770226087437,
+      "p_value": 8.070759181906235e-49,
+      "months": 12,
+      "monthly_t_stat": 1.2619197654970844,
+      "monthly_p_value": 0.23307859575974957
+    },
+    {
+      "group": "Year: 2019",
+      "n": 8924,
+      "mean_abn_ret": -0.055787176991855494,
+      "median_abn_ret": -0.04627926350432354,
+      "winsorized_mean": -0.05795445931804692,
+      "share_beat_market": 0.33236216943074853,
+      "t_stat": -26.456657230780337,
+      "p_value": 1.4753977648450274e-148,
+      "months": 12,
+      "monthly_t_stat": -3.5071754004496363,
+      "monthly_p_value": 0.00490792619463549
+    },
+    {
+      "group": "Year: 2020",
+      "n": 9706,
+      "mean_abn_ret": 0.06406192756377767,
+      "median_abn_ret": -0.01056142013682948,
+      "winsorized_mean": 0.05411571921608787,
+      "share_beat_market": 0.47990933443230993,
+      "t_stat": 14.874243337471626,
+      "p_value": 1.6964429449711067e-49,
+      "months": 12,
+      "monthly_t_stat": 1.504656616451987,
+      "monthly_p_value": 0.1605726833696396
+    },
+    {
+      "group": "Year: 2021",
+      "n": 7529,
+      "mean_abn_ret": -0.02837334033057147,
+      "median_abn_ret": -0.025098489420944503,
+      "winsorized_mean": -0.02997080774035283,
+      "share_beat_market": 0.41758533669810066,
+      "t_stat": -11.570830971164636,
+      "p_value": 1.0522902400837665e-30,
+      "months": 12,
+      "monthly_t_stat": -2.116215519376261,
+      "monthly_p_value": 0.05794910833424991
+    },
+    {
+      "group": "Year: 2022",
+      "n": 9619,
+      "mean_abn_ret": -0.001087414670185851,
+      "median_abn_ret": -0.005730338889707864,
+      "winsorized_mean": -0.0032691992437612243,
+      "share_beat_market": 0.482274664726063,
+      "t_stat": -0.46809852178628897,
+      "p_value": 0.6397247432682023,
+      "months": 12,
+      "monthly_t_stat": -0.2809115671854366,
+      "monthly_p_value": 0.7839916283618318
+    },
+    {
+      "group": "Year: 2023",
+      "n": 9124,
+      "mean_abn_ret": -0.035392198091612107,
+      "median_abn_ret": -0.04776741512108906,
+      "winsorized_mean": -0.03720341831869291,
+      "share_beat_market": 0.3680403331871986,
+      "t_stat": -14.176943011479667,
+      "p_value": 3.8304664357790147e-45,
+      "months": 12,
+      "monthly_t_stat": -2.4285925971959688,
+      "monthly_p_value": 0.033493121782928646
+    },
+    {
+      "group": "Year: 2024",
+      "n": 7237,
+      "mean_abn_ret": 0.0057229705885075465,
+      "median_abn_ret": -0.011258430807737696,
+      "winsorized_mean": 0.0006478916945797125,
+      "share_beat_market": 0.457648196766616,
+      "t_stat": 1.8152415050827366,
+      "p_value": 0.06952818233280804,
+      "months": 12,
+      "monthly_t_stat": 0.6242164039309895,
+      "monthly_p_value": 0.5452137756615899
+    },
+    {
+      "group": "Year: 2025",
+      "n": 8058,
+      "mean_abn_ret": 0.001499730434074061,
+      "median_abn_ret": -0.029342596882987515,
+      "winsorized_mean": -0.006583486151013055,
+      "share_beat_market": 0.4240506329113924,
+      "t_stat": 0.45219332768416703,
+      "p_value": 0.651141888150425,
+      "months": 12,
+      "monthly_t_stat": -0.13138961876070612,
+      "monthly_p_value": 0.8978393969394964
+    }
+  ],
+  "model_results": [
+    {
+      "model": "Baseline: every purchase beats the market",
+      "split": "val",
+      "roc_auc": 0.5,
+      "pr_auc": 0.4480733702823964,
+      "base_rate": 0.4480733702823964,
+      "precision_top10": 0.4480733702823964,
+      "precision": 0.4480733702823964,
+      "recall": 1.0,
+      "f1": 0.6188545131453046,
+      "brier": null
+    },
+    {
+      "model": "Baseline: every purchase beats the market",
+      "split": "test",
+      "roc_auc": 0.5,
+      "pr_auc": 0.43263411481285624,
+      "base_rate": 0.43263411481285624,
+      "precision_top10": 0.43263411481285624,
+      "precision": 0.43263411481285624,
+      "recall": 1.0,
+      "f1": 0.6039701419079649,
+      "brier": null
+    },
+    {
+      "model": "Baseline: always predict the majority class",
+      "split": "val",
+      "roc_auc": 0.5,
+      "pr_auc": 0.4480733702823964,
+      "base_rate": 0.4480733702823964,
+      "precision_top10": 0.4480733702823964,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "brier": null
+    },
+    {
+      "model": "Baseline: always predict the majority class",
+      "split": "test",
+      "roc_auc": 0.5,
+      "pr_auc": 0.43263411481285624,
+      "base_rate": 0.43263411481285624,
+      "precision_top10": 0.43263411481285624,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "brier": null
+    },
+    {
+      "model": "Logistic regression",
+      "split": "val",
+      "roc_auc": 0.5236978586070326,
+      "pr_auc": 0.4673434436740381,
+      "base_rate": 0.4480733702823964,
+      "precision_top10": 0.47493403693931396,
+      "precision": 0.45131268231698846,
+      "recall": 0.9568546605801797,
+      "f1": 0.6133371088772477,
+      "brier": 0.24957037987644828
+    },
+    {
+      "model": "Logistic regression",
+      "split": "test",
+      "roc_auc": 0.49450478154335575,
+      "pr_auc": 0.4298020189742948,
+      "base_rate": 0.43263411481285624,
+      "precision_top10": 0.4262632197414806,
+      "precision": 0.4283975279355765,
+      "recall": 0.9320249898139346,
+      "f1": 0.5869899923017706,
+      "brier": 0.2542416840714917
+    },
+    {
+      "model": "Random forest",
+      "split": "val",
+      "roc_auc": 0.5519539723428823,
+      "pr_auc": 0.483944196611855,
+      "base_rate": 0.4480733702823964,
+      "precision_top10": 0.5118733509234829,
+      "precision": 0.4553410195860536,
+      "recall": 0.9653953762332499,
+      "f1": 0.6188116475529756,
+      "brier": 0.24795003622038728
+    },
+    {
+      "model": "Random forest",
+      "split": "test",
+      "roc_auc": 0.5363668874219504,
+      "pr_auc": 0.4663722095192293,
+      "base_rate": 0.43263411481285624,
+      "precision_top10": 0.490599294947121,
+      "precision": 0.4354385222359948,
+      "recall": 0.9780660057041967,
+      "f1": 0.6025981632951907,
+      "brier": 0.24872858622096622
+    },
+    {
+      "model": "LightGBM",
+      "split": "val",
+      "roc_auc": 0.5538642042582467,
+      "pr_auc": 0.5018591235472432,
+      "base_rate": 0.4480733702823964,
+      "precision_top10": 0.5870712401055409,
+      "precision": 0.4550632032226698,
+      "recall": 0.9648063613606244,
+      "f1": 0.6184340931615461,
+      "brier": 0.24888660321876793
+    },
+    {
+      "model": "LightGBM",
+      "split": "test",
+      "roc_auc": 0.5288589347097115,
+      "pr_auc": 0.4594304795287728,
+      "base_rate": 0.43263411481285624,
+      "precision_top10": 0.4794359576968273,
+      "precision": 0.4307225144002004,
+      "recall": 0.9343338313187559,
+      "f1": 0.5896293121919863,
+      "brier": 0.25835880081694323
+    }
+  ],
+  "ablation": [
+    {
+      "dropped_group": "none (all features)",
+      "val_roc_auc": 0.5538642042582467,
+      "test_roc_auc": 0.5288589347097115,
+      "test_precision_top10": 0.4794359576968273
+    },
+    {
+      "dropped_group": "role",
+      "val_roc_auc": 0.5545985716653392,
+      "test_roc_auc": 0.5302089470477627,
+      "test_precision_top10": 0.4873678025851939
+    },
+    {
+      "dropped_group": "size",
+      "val_roc_auc": 0.5543493405665157,
+      "test_roc_auc": 0.5284485032222399,
+      "test_precision_top10": 0.4935370152761457
+    },
+    {
+      "dropped_group": "cluster",
+      "val_roc_auc": 0.5506950366695205,
+      "test_roc_auc": 0.5241113783105276,
+      "test_precision_top10": 0.4691539365452409
+    },
+    {
+      "dropped_group": "track_record",
+      "val_roc_auc": 0.545262826762646,
+      "test_roc_auc": 0.5328981783905533,
+      "test_precision_top10": 0.48384253819036427
+    },
+    {
+      "dropped_group": "stock",
+      "val_roc_auc": 0.5388828591831089,
+      "test_roc_auc": 0.5118053889602967,
+      "test_precision_top10": 0.45417156286721505
+    },
+    {
+      "dropped_group": "market",
+      "val_roc_auc": 0.5499962460423913,
+      "test_roc_auc": 0.5266927536791641,
+      "test_precision_top10": 0.4797297297297297
+    }
+  ],
+  "backtest": [
+    {
+      "strategy": "Model top 10%",
+      "total_return": 0.6911212794672146,
+      "cagr": 0.13264086783113682,
+      "ann_volatility": 0.2598155989410434,
+      "sharpe": 0.4526987913081961,
+      "max_drawdown": -0.3800710436221634,
+      "ff3_alpha_annual": 0.10377526697177067,
+      "ff3_alpha_t": 1.4795557946901616,
+      "market_beta": 0.8626564764822978,
+      "avg_open_positions": 189.0310442144873
+    },
+    {
+      "strategy": "All insider purchases",
+      "total_return": 0.2181840713904657,
+      "cagr": 0.04789923881463709,
+      "ann_volatility": 0.1923577266293132,
+      "sharpe": 0.1282286095818847,
+      "max_drawdown": -0.3042088018694923,
+      "ff3_alpha_annual": -0.002375075761596317,
+      "ff3_alpha_t": -0.07073588374589694,
+      "market_beta": 0.801486815866916,
+      "avg_open_positions": 1921.241768579492
+    },
+    {
+      "strategy": "SPY buy and hold",
+      "total_return": 0.44313329550850233,
+      "cagr": 0.09085234244261486,
+      "ann_volatility": 0.1782057564021475,
+      "sharpe": 0.3490932224599566,
+      "max_drawdown": -0.2447109304690851,
+      "ff3_alpha_annual": -0.003884419990750137,
+      "ff3_alpha_t": -0.9260056071207214,
+      "market_beta": 0.991840533910717,
+      "avg_open_positions": null
+    }
+  ],
+  "robustness": [
+    {
+      "subset": "All purchases",
+      "horizon_days": 5,
+      "n": 121768,
+      "mean_abn_ret": 0.0019064988097623515,
+      "median_abn_ret": -0.0007600340545971251,
+      "share_beat_market": 0.49149201760725314,
+      "monthly_t_stat": 3.5107898804248237,
+      "monthly_p_value": 0.0005573746193480253
+    },
+    {
+      "subset": "All purchases",
+      "horizon_days": 20,
+      "n": 121768,
+      "mean_abn_ret": 0.00063029892775005,
+      "median_abn_ret": -0.004387080855807524,
+      "share_beat_market": 0.4746156625714473,
+      "monthly_t_stat": 0.5186530524774624,
+      "monthly_p_value": 0.6046030680648445
+    },
+    {
+      "subset": "All purchases",
+      "horizon_days": 60,
+      "n": 121768,
+      "mean_abn_ret": 0.002096493154952321,
+      "median_abn_ret": -0.011049720194879598,
+      "share_beat_market": 0.46246961434859735,
+      "monthly_t_stat": 0.1530835365153065,
+      "monthly_p_value": 0.8784940041334521
+    },
+    {
+      "subset": "All purchases",
+      "horizon_days": 120,
+      "n": 121768,
+      "mean_abn_ret": -0.008735071838157069,
+      "median_abn_ret": -0.02927913400409554,
+      "share_beat_market": 0.433250114972735,
+      "monthly_t_stat": -1.1146197966515043,
+      "monthly_p_value": 0.26641393759968196
+    },
+    {
+      "subset": "Excluding 10% owners",
+      "horizon_days": 5,
+      "n": 109753,
+      "mean_abn_ret": 0.0017453329084511173,
+      "median_abn_ret": -0.0008524715767828095,
+      "share_beat_market": 0.4905287326997895,
+      "monthly_t_stat": 2.995565877297008,
+      "monthly_p_value": 0.0031025395423442403
+    },
+    {
+      "subset": "Excluding 10% owners",
+      "horizon_days": 20,
+      "n": 109753,
+      "mean_abn_ret": 0.0006892918251939449,
+      "median_abn_ret": -0.004307520580580038,
+      "share_beat_market": 0.4748480679343617,
+      "monthly_t_stat": 0.48913686224564873,
+      "monthly_p_value": 0.6253060269837154
+    },
+    {
+      "subset": "Excluding 10% owners",
+      "horizon_days": 60,
+      "n": 109753,
+      "mean_abn_ret": 0.0019656082906349286,
+      "median_abn_ret": -0.010560008756705597,
+      "share_beat_market": 0.4642059898134903,
+      "monthly_t_stat": 0.05486626664678273,
+      "monthly_p_value": 0.9563023545384873
+    },
+    {
+      "subset": "Excluding 10% owners",
+      "horizon_days": 120,
+      "n": 109753,
+      "mean_abn_ret": -0.00878116627234965,
+      "median_abn_ret": -0.02766345503910239,
+      "share_beat_market": 0.43661676673986133,
+      "monthly_t_stat": -1.2915944884631518,
+      "monthly_p_value": 0.19805840413628356
+    },
+    {
+      "subset": "CEO purchases",
+      "horizon_days": 5,
+      "n": 18702,
+      "mean_abn_ret": 0.0024678961943652177,
+      "median_abn_ret": -0.0011806934699943872,
+      "share_beat_market": 0.4879692011549567,
+      "monthly_t_stat": 2.901291803832527,
+      "monthly_p_value": 0.004152652407978244
+    },
+    {
+      "subset": "CEO purchases",
+      "horizon_days": 20,
+      "n": 18702,
+      "mean_abn_ret": 0.0004341038348752167,
+      "median_abn_ret": -0.006129668124382426,
+      "share_beat_market": 0.46914768473960006,
+      "monthly_t_stat": 0.6019598919707778,
+      "monthly_p_value": 0.5479147235978106
+    },
+    {
+      "subset": "CEO purchases",
+      "horizon_days": 60,
+      "n": 18702,
+      "mean_abn_ret": -0.0009622893245250196,
+      "median_abn_ret": -0.020778457564264108,
+      "share_beat_market": 0.4425729868463266,
+      "monthly_t_stat": -0.19212560872035006,
+      "monthly_p_value": 0.8478479259735022
+    },
+    {
+      "subset": "CEO purchases",
+      "horizon_days": 120,
+      "n": 18702,
+      "mean_abn_ret": -0.015491597618578863,
+      "median_abn_ret": -0.045217353359945145,
+      "share_beat_market": 0.4141803015720244,
+      "monthly_t_stat": -1.6198941057028897,
+      "monthly_p_value": 0.10690490809594762
+    },
+    {
+      "subset": "Cluster buys (2+ other insiders)",
+      "horizon_days": 5,
+      "n": 47116,
+      "mean_abn_ret": 0.0025723220314171616,
+      "median_abn_ret": -0.00024558996578905035,
+      "share_beat_market": 0.49702861023856015,
+      "monthly_t_stat": 2.2903181450649157,
+      "monthly_p_value": 0.02309533677322868
+    },
+    {
+      "subset": "Cluster buys (2+ other insiders)",
+      "horizon_days": 20,
+      "n": 47116,
+      "mean_abn_ret": -0.0003878779765196796,
+      "median_abn_ret": -0.004417033571386675,
+      "share_beat_market": 0.47656846930978863,
+      "monthly_t_stat": -0.46752223297785295,
+      "monthly_p_value": 0.6406592497746948
+    },
+    {
+      "subset": "Cluster buys (2+ other insiders)",
+      "horizon_days": 60,
+      "n": 47116,
+      "mean_abn_ret": 0.0015097264872780468,
+      "median_abn_ret": -0.008967832575915158,
+      "share_beat_market": 0.47022242974785633,
+      "monthly_t_stat": -0.41450124715714903,
+      "monthly_p_value": 0.6789722034691158
+    },
+    {
+      "subset": "Cluster buys (2+ other insiders)",
+      "horizon_days": 120,
+      "n": 47116,
+      "mean_abn_ret": -0.01838297867320583,
+      "median_abn_ret": -0.030932953012817843,
+      "share_beat_market": 0.43068172170812463,
+      "monthly_t_stat": -1.8984040561131887,
+      "monthly_p_value": 0.059150701335658466
+    },
+    {
+      "subset": "Non-routine insiders",
+      "horizon_days": 5,
+      "n": 110787,
+      "mean_abn_ret": 0.0021381112871245354,
+      "median_abn_ret": -0.0005030737479443381,
+      "share_beat_market": 0.49476924187855975,
+      "monthly_t_stat": 3.7807487770924695,
+      "monthly_p_value": 0.00020897168703108796
+    },
+    {
+      "subset": "Non-routine insiders",
+      "horizon_days": 20,
+      "n": 110787,
+      "mean_abn_ret": 0.0009240722459797872,
+      "median_abn_ret": -0.003981720038802372,
+      "share_beat_market": 0.477176925090489,
+      "monthly_t_stat": 0.5965402953993075,
+      "monthly_p_value": 0.5515207246556809
+    },
+    {
+      "subset": "Non-routine insiders",
+      "horizon_days": 60,
+      "n": 110787,
+      "mean_abn_ret": 0.002195962129844323,
+      "median_abn_ret": -0.011410169278299076,
+      "share_beat_market": 0.4614079269228339,
+      "monthly_t_stat": 0.11070217676197701,
+      "monthly_p_value": 0.9119687564390928
+    },
+    {
+      "subset": "Non-routine insiders",
+      "horizon_days": 120,
+      "n": 110787,
+      "mean_abn_ret": -0.008548590225442548,
+      "median_abn_ret": -0.030123983939203236,
+      "share_beat_market": 0.43300206702952515,
+      "monthly_t_stat": -1.1225189419540815,
+      "monthly_p_value": 0.2630509432602948
+    },
+    {
+      "subset": "Most liquid 20% of stocks",
+      "horizon_days": 5,
+      "n": 24196,
+      "mean_abn_ret": 0.00012704119451305895,
+      "median_abn_ret": -0.0001935618920904103,
+      "share_beat_market": 0.49690031410150437,
+      "monthly_t_stat": 1.5328310342833489,
+      "monthly_p_value": 0.12697217560556198
+    },
+    {
+      "subset": "Most liquid 20% of stocks",
+      "horizon_days": 20,
+      "n": 24196,
+      "mean_abn_ret": 0.0017365010656447155,
+      "median_abn_ret": -0.0017851749129870198,
+      "share_beat_market": 0.48722929409819804,
+      "monthly_t_stat": 1.5411492772288837,
+      "monthly_p_value": 0.12493557105714086
+    },
+    {
+      "subset": "Most liquid 20% of stocks",
+      "horizon_days": 60,
+      "n": 24196,
+      "mean_abn_ret": 0.016883007410297187,
+      "median_abn_ret": -0.004124645131080684,
+      "share_beat_market": 0.48755992726070424,
+      "monthly_t_stat": 1.6160631081400438,
+      "monthly_p_value": 0.10773119029062841
+    },
+    {
+      "subset": "Most liquid 20% of stocks",
+      "horizon_days": 120,
+      "n": 24196,
+      "mean_abn_ret": 0.016043973327673888,
+      "median_abn_ret": -0.015857837643122152,
+      "share_beat_market": 0.46846586212597124,
+      "monthly_t_stat": 1.4215251022427045,
+      "monthly_p_value": 0.15679489959172996
+    },
+    {
+      "subset": "First purchase in 30 days by that insider",
+      "horizon_days": 5,
+      "n": 75721,
+      "mean_abn_ret": 0.002082171052546983,
+      "median_abn_ret": -0.0008741844997699477,
+      "share_beat_market": 0.49019426579152414,
+      "monthly_t_stat": 4.045061788116806,
+      "monthly_p_value": 7.587026263844585e-05
+    },
+    {
+      "subset": "First purchase in 30 days by that insider",
+      "horizon_days": 20,
+      "n": 75721,
+      "mean_abn_ret": 0.001060305361791358,
+      "median_abn_ret": -0.003832467299226372,
+      "share_beat_market": 0.4771595726416714,
+      "monthly_t_stat": 0.877945507428393,
+      "monthly_p_value": 0.38107632723696827
+    },
+    {
+      "subset": "First purchase in 30 days by that insider",
+      "horizon_days": 60,
+      "n": 75721,
+      "mean_abn_ret": 0.0033732935194525867,
+      "median_abn_ret": -0.009056682173114838,
+      "share_beat_market": 0.46749250538159826,
+      "monthly_t_stat": 0.55562154942982,
+      "monthly_p_value": 0.5791198190698741
+    },
+    {
+      "subset": "First purchase in 30 days by that insider",
+      "horizon_days": 120,
+      "n": 75721,
+      "mean_abn_ret": -0.0011436520552575633,
+      "median_abn_ret": -0.02338735251401025,
+      "share_beat_market": 0.44708865440234546,
+      "monthly_t_stat": -0.3327701932740533,
+      "monthly_p_value": 0.7396727184420724
+    }
+  ],
+  "ff_benchmark": [
+    {
+      "benchmark": "SPY",
+      "group": "All purchases",
+      "n": 121256,
+      "mean_abn_ret": 0.0022375239582077926,
+      "median_abn_ret": -0.011049720194879598,
+      "winsorized_mean": -0.0018967172245849362,
+      "share_beat_market": 0.46257504783268455,
+      "t_stat": 3.3309974170940073,
+      "p_value": 0.0008656123106575487,
+      "months": 192,
+      "monthly_t_stat": 0.2292831956174968,
+      "monthly_p_value": 0.8188941473602075
+    },
+    {
+      "benchmark": "Fama-French 3-factor",
+      "group": "All purchases",
+      "n": 121256,
+      "mean_abn_ret": 0.012357641137541854,
+      "median_abn_ret": 0.002016207513106605,
+      "winsorized_mean": 0.008361083875793564,
+      "share_beat_market": 0.5082717556244639,
+      "t_stat": 18.69447328796457,
+      "p_value": 7.070187503715497e-78,
+      "months": 192,
+      "monthly_t_stat": 4.184487260387576,
+      "monthly_p_value": 4.355649666658692e-05
+    },
+    {
+      "benchmark": "SPY",
+      "group": "CEO purchases",
+      "n": 18618,
+      "mean_abn_ret": -0.0007570990491769861,
+      "median_abn_ret": -0.020856190051895818,
+      "winsorized_mean": -0.00546121746411191,
+      "share_beat_market": 0.4424213127081319,
+      "t_stat": -0.3969296058665438,
+      "p_value": 0.6914239214458648,
+      "months": 192,
+      "monthly_t_stat": -0.1689803209588194,
+      "monthly_p_value": 0.8659909410420861
+    },
+    {
+      "benchmark": "Fama-French 3-factor",
+      "group": "CEO purchases",
+      "n": 18618,
+      "mean_abn_ret": 0.009789376740661455,
+      "median_abn_ret": -0.006118567994620072,
+      "winsorized_mean": 0.005515760275687771,
+      "share_beat_market": 0.48141583413900524,
+      "t_stat": 5.177870623786505,
+      "p_value": 2.2676825424571915e-07,
+      "months": 192,
+      "monthly_t_stat": 2.279508989069365,
+      "monthly_p_value": 0.023742248249972345
+    },
+    {
+      "benchmark": "SPY",
+      "group": "Cluster buys (2+ other insiders)",
+      "n": 46938,
+      "mean_abn_ret": 0.001664561761134049,
+      "median_abn_ret": -0.008826181859116433,
+      "winsorized_mean": -0.0033853379597156633,
+      "share_beat_market": 0.4705569048532106,
+      "t_stat": 1.6147115006383557,
+      "p_value": 0.10637990744900688,
+      "months": 192,
+      "monthly_t_stat": -0.3236810638464197,
+      "monthly_p_value": 0.7465336485463291
+    },
+    {
+      "benchmark": "Fama-French 3-factor",
+      "group": "Cluster buys (2+ other insiders)",
+      "n": 46938,
+      "mean_abn_ret": 0.014872103977957895,
+      "median_abn_ret": 0.0036843230912951275,
+      "winsorized_mean": 0.010123909751742507,
+      "share_beat_market": 0.5186416123396821,
+      "t_stat": 14.747454488645952,
+      "p_value": 4.11658039608825e-49,
+      "months": 192,
+      "monthly_t_stat": 2.455127524873872,
+      "monthly_p_value": 0.014978288899313737
+    },
+    {
+      "benchmark": "SPY",
+      "group": "Non-routine insiders",
+      "n": 110280,
+      "mean_abn_ret": 0.0023517220632322438,
+      "median_abn_ret": -0.011341221529098222,
+      "winsorized_mean": -0.001986708051518824,
+      "share_beat_market": 0.4615342763873776,
+      "t_stat": 3.25435028199309,
+      "p_value": 0.001136862659650168,
+      "months": 192,
+      "monthly_t_stat": 0.1901932137849584,
+      "monthly_p_value": 0.8493597167185215
+    },
+    {
+      "benchmark": "Fama-French 3-factor",
+      "group": "Non-routine insiders",
+      "n": 110280,
+      "mean_abn_ret": 0.012534359839227753,
+      "median_abn_ret": 0.0015450952615778668,
+      "winsorized_mean": 0.008284929290149224,
+      "share_beat_market": 0.5060845121508887,
+      "t_stat": 17.612203931005684,
+      "p_value": 2.472039223841373e-69,
+      "months": 192,
+      "monthly_t_stat": 4.017805505343131,
+      "monthly_p_value": 8.442582191173722e-05
+    },
+    {
+      "benchmark": "SPY",
+      "group": "Most liquid 20% of stocks",
+      "n": 24094,
+      "mean_abn_ret": 0.016978120445950276,
+      "median_abn_ret": -0.004146520541700172,
+      "winsorized_mean": 0.010822821909959382,
+      "share_beat_market": 0.48734124678343155,
+      "t_stat": 10.326332335073433,
+      "p_value": 6.039007573409345e-25,
+      "months": 192,
+      "monthly_t_stat": 1.6861314970656243,
+      "monthly_p_value": 0.09340326008082277
+    },
+    {
+      "benchmark": "Fama-French 3-factor",
+      "group": "Most liquid 20% of stocks",
+      "n": 24094,
+      "mean_abn_ret": 0.016710104215059855,
+      "median_abn_ret": 0.0014915367216739028,
+      "winsorized_mean": 0.010673267779629007,
+      "share_beat_market": 0.5052295177222546,
+      "t_stat": 10.63620861192538,
+      "p_value": 2.3134868678129288e-26,
+      "months": 192,
+      "monthly_t_stat": 1.8433649611967777,
+      "monthly_p_value": 0.06682527072968268
+    },
+    {
+      "benchmark": "SPY",
+      "group": "Least liquid 20% of stocks",
+      "n": 24094,
+      "mean_abn_ret": -0.018612917438153173,
+      "median_abn_ret": -0.023647944399734666,
+      "winsorized_mean": -0.020971556607757156,
+      "share_beat_market": 0.4247945546609114,
+      "t_stat": -12.800603396571969,
+      "p_value": 2.154038388491738e-37,
+      "months": 192,
+      "monthly_t_stat": -3.7926394112196835,
+      "monthly_p_value": 0.000199882169840853
+    },
+    {
+      "benchmark": "Fama-French 3-factor",
+      "group": "Least liquid 20% of stocks",
+      "n": 24094,
+      "mean_abn_ret": 0.007070295488955422,
+      "median_abn_ret": 0.0043157839283877175,
+      "winsorized_mean": 0.004730968327245264,
+      "share_beat_market": 0.5155225367311363,
+      "t_stat": 4.742873814616633,
+      "p_value": 2.1191334897277262e-06,
+      "months": 192,
+      "monthly_t_stat": 1.5125200676282247,
+      "monthly_p_value": 0.13205445447792064
+    }
+  ],
+  "calibration": [
+    {
+      "scores": "LightGBM raw",
+      "mean_score": 0.4856468952113204,
+      "actual_rate": 0.43263411481285624,
+      "brier": 0.25835880081694323,
+      "ece": 0.09236504333382269,
+      "roc_auc": 0.5288589347097115
+    },
+    {
+      "scores": "Isotonic-calibrated (fit on 2020-2021)",
+      "mean_score": 0.44710190018631335,
+      "actual_rate": 0.43263411481285624,
+      "brier": 0.2505139850014348,
+      "ece": 0.034085094064374606,
+      "roc_auc": 0.5268644800251285
+    }
+  ],
+  "feature_sets": [
+    {
+      "n_features": 5,
+      "features": "company_buys_365d, cluster_30d, log_price, log_dollar_vol, vol_63",
+      "val_roc_auc": 0.5438663105233246,
+      "test_roc_auc": 0.525590929988058,
+      "test_precision_top10": 0.47385428907168037
+    },
+    {
+      "n_features": 10,
+      "features": "company_buys_365d, cluster_30d, log_price, log_dollar_vol, vol_63, dist_52w_high, spy_ret_63, ret_63, spy_ret_21, ret_126",
+      "val_roc_auc": 0.5467281992982695,
+      "test_roc_auc": 0.5303697042445934,
+      "test_precision_top10": 0.47385428907168037
+    },
+    {
+      "n_features": 15,
+      "features": "company_buys_365d, cluster_30d, log_price, log_dollar_vol, vol_63, dist_52w_high, spy_ret_63, ret_63, spy_ret_21, ret_126, ret_21, insider_avg_abn, insider_prior_buys, insider_hit_rate, log_value",
+      "val_roc_auc": 0.5553453143699649,
+      "test_roc_auc": 0.5287071071984792,
+      "test_precision_top10": 0.4926556991774383
+    },
+    {
+      "n_features": 27,
+      "features": "all",
+      "val_roc_auc": 0.5521265751768959,
+      "test_roc_auc": 0.5277517996226233,
+      "test_precision_top10": 0.48678025851938894
+    }
+  ],
+  "car_paths": [
+    {
+      "grp": "All purchases",
+      "k": -20,
+      "car": 0.03672304088569207,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -19,
+      "car": 0.03490183043415949,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -18,
+      "car": 0.03336953216194731,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -17,
+      "car": 0.03142609539335251,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -16,
+      "car": 0.029783165048066933,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -15,
+      "car": 0.028168691360777938,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -14,
+      "car": 0.026292694874286045,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -13,
+      "car": 0.02429717520990838,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -12,
+      "car": 0.02216709946455272,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -11,
+      "car": 0.020147898546750437,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -10,
+      "car": 0.017779609009346296,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -9,
+      "car": 0.01521914110682208,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -8,
+      "car": 0.012522906431964295,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -7,
+      "car": 0.009466221740035636,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -6,
+      "car": 0.005861767541104051,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -5,
+      "car": 0.0011659632625158553,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -4,
+      "car": -0.004037258972874157,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -3,
+      "car": -0.0076778966040937065,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -2,
+      "car": -0.008628917642055709,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": -1,
+      "car": -0.0065635573572164945,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 0,
+      "car": 0.0,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 1,
+      "car": 0.0009368002552424817,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 2,
+      "car": 0.001253407514712686,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 3,
+      "car": 0.0016929290874900436,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 4,
+      "car": 0.0016939742188516159,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 5,
+      "car": 0.0019064988097623546,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 6,
+      "car": 0.0020681903397772833,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 7,
+      "car": 0.0017413946989270305,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 8,
+      "car": 0.0019277538395598098,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 9,
+      "car": 0.0016625932490032707,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 10,
+      "car": 0.001639752273379349,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 11,
+      "car": 0.0016794518306393444,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 12,
+      "car": 0.0016573209597349628,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 13,
+      "car": 0.0016426708296206096,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 14,
+      "car": 0.0016143831181443385,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 15,
+      "car": 0.0015188056849637407,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 16,
+      "car": 0.0013337690614446665,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 17,
+      "car": 0.0012935195436347639,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 18,
+      "car": 0.0011657899961543337,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 19,
+      "car": 0.0008743643099002976,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 20,
+      "car": 0.0006302989277500561,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 21,
+      "car": 0.000654811990351036,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 22,
+      "car": 0.0005934156236287792,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 23,
+      "car": 0.0005431914943248214,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 24,
+      "car": 0.00043278551246445,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 25,
+      "car": 0.00033383329244977063,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 26,
+      "car": 0.0002741382721379172,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 27,
+      "car": -4.499178393610737e-05,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 28,
+      "car": 8.034207880189816e-05,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 29,
+      "car": -5.2094288407215725e-05,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 30,
+      "car": 0.0005769385460452375,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 31,
+      "car": 0.00023111105777609637,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 32,
+      "car": 0.00013574382786088102,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 33,
+      "car": 6.46350226350158e-05,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 34,
+      "car": -6.478459367637081e-05,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 35,
+      "car": -0.0005032240250646976,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 36,
+      "car": -0.00045862032157902813,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 37,
+      "car": -0.0005621671181328435,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 38,
+      "car": -0.0008188703303857769,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 39,
+      "car": -0.001029382097540529,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 40,
+      "car": -0.0010296387744585412,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 41,
+      "car": -0.0007681738869956214,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 42,
+      "car": -0.0008246883433607806,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 43,
+      "car": -0.0007319631587102593,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 44,
+      "car": -0.0007852916184160913,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 45,
+      "car": -0.0007824037256606734,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 46,
+      "car": -0.0004997353947435732,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 47,
+      "car": -0.00034421169103228746,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 48,
+      "car": -9.835639331257697e-05,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 49,
+      "car": 0.00010935377455677207,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 50,
+      "car": 0.00013238177373632525,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 51,
+      "car": 0.00021661678729800255,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 52,
+      "car": 0.0002548277967784559,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 53,
+      "car": 0.0005982727637822378,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 54,
+      "car": 0.000578027801683477,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 55,
+      "car": 0.0008346361325077868,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 56,
+      "car": 0.0012314550691132611,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 57,
+      "car": 0.0017123030501363223,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 58,
+      "car": 0.0017226111749969386,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 59,
+      "car": 0.002096952500440986,
+      "n": 121768
+    },
+    {
+      "grp": "All purchases",
+      "k": 60,
+      "car": 0.0020964931549523422,
+      "n": 121768
+    },
+    {
+      "grp": "CEO",
+      "k": -20,
+      "car": 0.047877309698725834,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -19,
+      "car": 0.04527497775498676,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -18,
+      "car": 0.04326186059724667,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -17,
+      "car": 0.04099935942278427,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -16,
+      "car": 0.03925494326686733,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -15,
+      "car": 0.036860039467989214,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -14,
+      "car": 0.034421381074612505,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -13,
+      "car": 0.0321255736687614,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -12,
+      "car": 0.0298705795177568,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -11,
+      "car": 0.02705398004540142,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -10,
+      "car": 0.024355662576775367,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -9,
+      "car": 0.021788614571031113,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -8,
+      "car": 0.01837928093979896,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -7,
+      "car": 0.014640136758301102,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -6,
+      "car": 0.010284281095965924,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -5,
+      "car": 0.004311825483196741,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -4,
+      "car": -0.0021579901405031636,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -3,
+      "car": -0.007930160720012623,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -2,
+      "car": -0.010560890046770126,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": -1,
+      "car": -0.008142392972998107,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 0,
+      "car": 0.0,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 1,
+      "car": 0.0019172874588562767,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 2,
+      "car": 0.002510353144916205,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 3,
+      "car": 0.00239687848626899,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 4,
+      "car": 0.0025115313637013247,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 5,
+      "car": 0.002467896194365215,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 6,
+      "car": 0.0028916244125649863,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 7,
+      "car": 0.002556170333921119,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 8,
+      "car": 0.002528229867218809,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 9,
+      "car": 0.0025041825110479242,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 10,
+      "car": 0.002258829703740003,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 11,
+      "car": 0.002059237654546225,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 12,
+      "car": 0.0017368012201922423,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 13,
+      "car": 0.002166375563607943,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 14,
+      "car": 0.00210517196562697,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 15,
+      "car": 0.0018922754571215465,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 16,
+      "car": 0.001415848565540447,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 17,
+      "car": 0.0011857203366794434,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 18,
+      "car": 0.001108122030033484,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 19,
+      "car": 0.0007955303423903468,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 20,
+      "car": 0.00043410383487521613,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 21,
+      "car": 0.0011185439840548385,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 22,
+      "car": 0.001036552102572537,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 23,
+      "car": 0.00022188029147488685,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 24,
+      "car": 0.00013457769746303878,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 25,
+      "car": -0.00014099711735607464,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 26,
+      "car": -0.0005286887782603512,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 27,
+      "car": -0.0011142590145458034,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 28,
+      "car": -0.0007537224523301255,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 29,
+      "car": -0.000842043509749761,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 30,
+      "car": -0.0008483845950782484,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 31,
+      "car": -0.0009336125354727179,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 32,
+      "car": -0.0013469226568105371,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 33,
+      "car": -0.0011785677806900059,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 34,
+      "car": -0.0010090794016790288,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 35,
+      "car": -0.0015566853420089421,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 36,
+      "car": -0.0009271037975160883,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 37,
+      "car": -0.0012126020864983826,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 38,
+      "car": -0.0021255099909012723,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 39,
+      "car": -0.002708761935137858,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 40,
+      "car": -0.002967907872846377,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 41,
+      "car": -0.002540419947935329,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 42,
+      "car": -0.002168627518538975,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 43,
+      "car": -0.002144242082442561,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 44,
+      "car": -0.002218506566556091,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 45,
+      "car": -0.0021896725754987864,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 46,
+      "car": -0.0022924366589319365,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 47,
+      "car": -0.002283065252283495,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 48,
+      "car": -0.00215265887002503,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 49,
+      "car": -0.0019987904303927296,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 50,
+      "car": -0.002041166135311827,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 51,
+      "car": -0.0017440096779393474,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 52,
+      "car": -0.0017795470834682987,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 53,
+      "car": -0.0018162522589766437,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 54,
+      "car": -0.001687060250609088,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 55,
+      "car": -0.0014225722604772374,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 56,
+      "car": -0.0013607521900592498,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 57,
+      "car": -0.0009820269367011097,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 58,
+      "car": -0.0010561636996307719,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 59,
+      "car": -0.0006217061089476982,
+      "n": 18702
+    },
+    {
+      "grp": "CEO",
+      "k": 60,
+      "car": -0.0009622893245250173,
+      "n": 18702
+    },
+    {
+      "grp": "CFO",
+      "k": -20,
+      "car": 0.061628036281217276,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -19,
+      "car": 0.05837274750551721,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -18,
+      "car": 0.05589604365521952,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -17,
+      "car": 0.05289528936950939,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -16,
+      "car": 0.05107696946511018,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -15,
+      "car": 0.0492772177886427,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -14,
+      "car": 0.046991554970749354,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -13,
+      "car": 0.04383096500859489,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -12,
+      "car": 0.04086297494238145,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -11,
+      "car": 0.037903181645796556,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -10,
+      "car": 0.03405224403747799,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -9,
+      "car": 0.029187596069018242,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -8,
+      "car": 0.026369805980007766,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -7,
+      "car": 0.0222689917328324,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -6,
+      "car": 0.016409591739391112,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -5,
+      "car": 0.008772646132968869,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -4,
+      "car": -0.0004408409023592853,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -3,
+      "car": -0.008253316690281605,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -2,
+      "car": -0.012060021923558973,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": -1,
+      "car": -0.009462392407351148,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 0,
+      "car": 0.0,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 1,
+      "car": 0.0015699130422104903,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 2,
+      "car": 0.002091162652911929,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 3,
+      "car": 0.0021783248139294145,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 4,
+      "car": 0.0021583262609757357,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 5,
+      "car": 0.002371893090279052,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 6,
+      "car": 0.002947595742484946,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 7,
+      "car": 0.002715190172638318,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 8,
+      "car": 0.0038568754269462306,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 9,
+      "car": 0.003923698999765882,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 10,
+      "car": 0.0036618499900384783,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 11,
+      "car": 0.00460023637520134,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 12,
+      "car": 0.004643205952659482,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 13,
+      "car": 0.005030778426991749,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 14,
+      "car": 0.005174131265855606,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 15,
+      "car": 0.005283775131650011,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 16,
+      "car": 0.005257028643012263,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 17,
+      "car": 0.00503723673093628,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 18,
+      "car": 0.004888083314526324,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 19,
+      "car": 0.004457117994537879,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 20,
+      "car": 0.004401864449311323,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 21,
+      "car": 0.00403387795444848,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 22,
+      "car": 0.0035769342817833926,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 23,
+      "car": 0.004225871875924226,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 24,
+      "car": 0.0038257987838730585,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 25,
+      "car": 0.003606984044948794,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 26,
+      "car": 0.0038718734637629357,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 27,
+      "car": 0.004239983540575109,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 28,
+      "car": 0.004335810547247655,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 29,
+      "car": 0.004493011865067316,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 30,
+      "car": 0.005504500425636853,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 31,
+      "car": 0.005615182404660653,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 32,
+      "car": 0.005474991589086671,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 33,
+      "car": 0.005223908012400728,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 34,
+      "car": 0.005072204851037774,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 35,
+      "car": 0.004854381451510639,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 36,
+      "car": 0.005125968714661592,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 37,
+      "car": 0.0047315848877470465,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 38,
+      "car": 0.00549143974190367,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 39,
+      "car": 0.004923912377777401,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 40,
+      "car": 0.004717292873843155,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 41,
+      "car": 0.00498530338296096,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 42,
+      "car": 0.005628959900466019,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 43,
+      "car": 0.0060730219336745436,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 44,
+      "car": 0.006431591439229109,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 45,
+      "car": 0.006443612955058908,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 46,
+      "car": 0.006851315800867057,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 47,
+      "car": 0.009102191903030219,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 48,
+      "car": 0.009922965271430577,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 49,
+      "car": 0.01018079590713943,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 50,
+      "car": 0.009806987582617464,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 51,
+      "car": 0.009351605989269828,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 52,
+      "car": 0.00916664952840495,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 53,
+      "car": 0.010155941210478577,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 54,
+      "car": 0.010739831244830918,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 55,
+      "car": 0.011062050904721274,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 56,
+      "car": 0.011960124300994048,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 57,
+      "car": 0.01273342573708214,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 58,
+      "car": 0.012204717826580943,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 59,
+      "car": 0.012165344432245663,
+      "n": 6931
+    },
+    {
+      "grp": "CFO",
+      "k": 60,
+      "car": 0.012724005746605156,
+      "n": 6931
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -20,
+      "car": 0.04454347236507083,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -19,
+      "car": 0.04235382919104484,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -18,
+      "car": 0.040638964302361455,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -17,
+      "car": 0.03833559495485891,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -16,
+      "car": 0.03624733589073463,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -15,
+      "car": 0.03447887373195052,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -14,
+      "car": 0.03237762674986231,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -13,
+      "car": 0.029876688816608758,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -12,
+      "car": 0.027140194551712907,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -11,
+      "car": 0.024734535482513607,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -10,
+      "car": 0.02181894729676226,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -9,
+      "car": 0.01840114529710719,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -8,
+      "car": 0.015056326664186943,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -7,
+      "car": 0.011430995167388592,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -6,
+      "car": 0.006835708438094141,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -5,
+      "car": 0.0012936301444133882,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -4,
+      "car": -0.004278706832462736,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -3,
+      "car": -0.008155364496233775,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -2,
+      "car": -0.00864895209011222,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": -1,
+      "car": -0.0061911241991903145,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 0,
+      "car": 0.0,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 1,
+      "car": 0.0011421883724460128,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 2,
+      "car": 0.001466229718309881,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 3,
+      "car": 0.0021006857805802577,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 4,
+      "car": 0.002187097330244646,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 5,
+      "car": 0.0025723220314171425,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 6,
+      "car": 0.00257298167104621,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 7,
+      "car": 0.0015132061265116963,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 8,
+      "car": 0.001948730704950132,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 9,
+      "car": 0.0013272356986072167,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 10,
+      "car": 0.0014472951325463406,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 11,
+      "car": 0.0013248488498336082,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 12,
+      "car": 0.0014042848413849155,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 13,
+      "car": 0.001031486179186315,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 14,
+      "car": 0.0010476198352334072,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 15,
+      "car": 0.000692435135421164,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 16,
+      "car": 0.000670762794135049,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 17,
+      "car": 0.0006278514808953629,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 18,
+      "car": 0.0007003530678111071,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 19,
+      "car": 0.0001679565642869736,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 20,
+      "car": -0.00038787797651967747,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 21,
+      "car": -0.0005037893752861349,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 22,
+      "car": -0.0005841449173252023,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 23,
+      "car": -0.0011160858987335133,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 24,
+      "car": -0.0009746792897600254,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 25,
+      "car": -0.0008187993659266473,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 26,
+      "car": -0.0005876968615073965,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 27,
+      "car": -0.0008457038802823389,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 28,
+      "car": -0.0001597529241695942,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 29,
+      "car": -0.0006018896065355343,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 30,
+      "car": 0.0005635448361603864,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 31,
+      "car": -0.00013874518519039748,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 32,
+      "car": -1.663309211703131e-05,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 33,
+      "car": -0.00015914367832159517,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 34,
+      "car": -0.0002343147437519131,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 35,
+      "car": -0.0008646237235337567,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 36,
+      "car": -0.0008263363944048555,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 37,
+      "car": -0.0009646180618041454,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 38,
+      "car": -0.0015582861879855567,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 39,
+      "car": -0.0018378673942481447,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 40,
+      "car": -0.001463481166273155,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 41,
+      "car": -0.0010850359524259322,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 42,
+      "car": -0.0014578895625745143,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 43,
+      "car": -0.0012829605741255803,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 44,
+      "car": -0.0011314516698701694,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 45,
+      "car": -0.0012854160660078055,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 46,
+      "car": -0.0008312308136870387,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 47,
+      "car": -0.0009539373872865858,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 48,
+      "car": -0.0005163623711517783,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 49,
+      "car": -0.0001424486986706473,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 50,
+      "car": -0.00022019654432268296,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 51,
+      "car": -0.00017269144999618793,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 52,
+      "car": 1.1208885910845573e-05,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 53,
+      "car": 0.0005829928304180553,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 54,
+      "car": 0.00035955129569908317,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 55,
+      "car": 0.0005836277414883048,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 56,
+      "car": 0.0011058551562584278,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 57,
+      "car": 0.0015065953260276627,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 58,
+      "car": 0.0011429958398582463,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 59,
+      "car": 0.0018042841999304437,
+      "n": 47116
+    },
+    {
+      "grp": "Cluster (3+ insiders)",
+      "k": 60,
+      "car": 0.0015097264872780142,
+      "n": 47116
+    },
+    {
+      "grp": "Director only",
+      "k": -20,
+      "car": 0.035524749595755224,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -19,
+      "car": 0.033957248015179436,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -18,
+      "car": 0.03251562126410541,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -17,
+      "car": 0.03071970333042062,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -16,
+      "car": 0.029058755452752882,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -15,
+      "car": 0.027283040093754606,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -14,
+      "car": 0.025467529852522812,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -13,
+      "car": 0.023659567404705435,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -12,
+      "car": 0.021393888577245893,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -11,
+      "car": 0.019547231130396373,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -10,
+      "car": 0.0173412351868799,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -9,
+      "car": 0.0146938866139036,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -8,
+      "car": 0.011945316498500414,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -7,
+      "car": 0.00881937871702583,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -6,
+      "car": 0.005263989498008865,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -5,
+      "car": 0.0004951177248168145,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -4,
+      "car": -0.004571843532656197,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -3,
+      "car": -0.007808220118233915,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -2,
+      "car": -0.008575351040642826,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": -1,
+      "car": -0.006369186114836681,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 0,
+      "car": 0.0,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 1,
+      "car": 0.0004926230668604485,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 2,
+      "car": 0.0008540304675034799,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 3,
+      "car": 0.0011425021720915928,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 4,
+      "car": 0.001024170970738983,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 5,
+      "car": 0.001126218708344209,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 6,
+      "car": 0.0011595296117861433,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 7,
+      "car": 0.000969630758995952,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 8,
+      "car": 0.0009670875741554984,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 9,
+      "car": 0.0004952056837208079,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 10,
+      "car": 0.00041123128041747176,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 11,
+      "car": 0.0005527900978199178,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 12,
+      "car": 0.0006058615400733291,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 13,
+      "car": 0.0007720970351711524,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 14,
+      "car": 0.0006608403967659118,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 15,
+      "car": 0.0007572399252411022,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 16,
+      "car": 0.0004315071920228276,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 17,
+      "car": 0.00030719565142983614,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 18,
+      "car": 0.00016300901486191152,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 19,
+      "car": -0.00011620251714627233,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 20,
+      "car": -0.00019033709613010141,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 21,
+      "car": -0.0005231055851985947,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 22,
+      "car": -0.0006058824490670078,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 23,
+      "car": -0.0006680985566392363,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 24,
+      "car": -0.0007051041815669094,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 25,
+      "car": -0.0008632463779114729,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 26,
+      "car": -0.0007895288776628314,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 27,
+      "car": -0.001153413806172776,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 28,
+      "car": -0.0012423942473195175,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 29,
+      "car": -0.0012117249107772452,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 30,
+      "car": -0.0006262118236196811,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 31,
+      "car": -0.0009149046134068508,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 32,
+      "car": -0.0008260860142349417,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 33,
+      "car": -0.0011564954453075103,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 34,
+      "car": -0.0012528631636587449,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 35,
+      "car": -0.0014664283517239636,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 36,
+      "car": -0.0014703795845904177,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 37,
+      "car": -0.0015190559901907888,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 38,
+      "car": -0.001366344110673052,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 39,
+      "car": -0.0013528750657786854,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 40,
+      "car": -0.001320889882571629,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 41,
+      "car": -0.0011622672235623002,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 42,
+      "car": -0.0012008120070275423,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 43,
+      "car": -0.0010613827507855932,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 44,
+      "car": -0.0011407100047736115,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 45,
+      "car": -0.0009302763867338218,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 46,
+      "car": -0.0005466206998943629,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 47,
+      "car": -0.0003833723832075799,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 48,
+      "car": -0.0001671491341432628,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 49,
+      "car": -6.354791124561318e-05,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 50,
+      "car": -0.00012595025054906953,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 51,
+      "car": -5.248619772764138e-05,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 52,
+      "car": -3.370583149199091e-05,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 53,
+      "car": 0.0005932150214140126,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 54,
+      "car": 0.0005272575355537232,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 55,
+      "car": 0.0008775565532357913,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 56,
+      "car": 0.0013118768879592773,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 57,
+      "car": 0.0017964432820598518,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 58,
+      "car": 0.001798456402851139,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 59,
+      "car": 0.002337369489469026,
+      "n": 55808
+    },
+    {
+      "grp": "Director only",
+      "k": 60,
+      "car": 0.0024458308245724073,
+      "n": 55808
+    }
+  ],
+  "ff_loadings": {
+    "events": 121256.0,
+    "median_beta_mkt": 0.748147760081953,
+    "median_beta_smb": 0.5281835453022665,
+    "median_beta_hml": 0.24892681859670676
+  },
+  "train_summary": {
+    "chosen_model": "LightGBM",
+    "tuning": {
+      "logreg": {
+        "params": {
+          "C": 1.0
+        },
+        "cv_auc": 0.5388918766682393
+      },
+      "rf": {
+        "params": {
+          "max_depth": 6,
+          "min_samples_leaf": 50
+        },
+        "cv_auc": 0.5316622854647001
+      },
+      "lgbm": {
+        "params": {
+          "n_estimators": 500,
+          "learning_rate": 0.03,
+          "num_leaves": 31,
+          "min_child_samples": 100
+        },
+        "cv_auc": 0.5333625935150492
+      }
+    },
+    "threshold_f1": 0.2899954511642412,
+    "top10_threshold": 0.6060624200687983,
+    "splits": {
+      "train": 69008,
+      "test": 34038,
+      "val": 15156,
+      "purged": 3566
+    },
+    "filters": [
+      [
+        "events with prices and a 60-day outcome",
+        151097
+      ],
+      [
+        "entry price >= $2",
+        130677
+      ],
+      [
+        "reported price within 0.5x-2x of market close",
+        127933
+      ],
+      [
+        "at least 6 months of price history",
+        121768
+      ]
+    ]
+  },
+  "feature_importance": {
+    "log_price": 0.11431969928841142,
+    "log_dollar_vol": 0.1136370560919999,
+    "cluster_30d": 0.10076021253665675,
+    "company_buys_365d": 0.09283987155702776,
+    "vol_63": 0.08163478794652704,
+    "insider_prior_buys": 0.08007700654290692,
+    "ret_126": 0.07052931992452875,
+    "dist_52w_high": 0.06979142446648498,
+    "spy_ret_63": 0.057171976929312064,
+    "ret_63": 0.05602323085504612
+  }
+}

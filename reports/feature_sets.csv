@@ -1,0 +1,5 @@
+n_features,features,val_roc_auc,test_roc_auc,test_precision_top10
+5,"company_buys_365d, cluster_30d, log_price, log_dollar_vol, vol_63",0.5438663105233246,0.525590929988058,0.47385428907168037
+10,"company_buys_365d, cluster_30d, log_price, log_dollar_vol, vol_63, dist_52w_high, spy_ret_63, ret_63, spy_ret_21, ret_126",0.5467281992982695,0.5303697042445934,0.47385428907168037
+15,"company_buys_365d, cluster_30d, log_price, log_dollar_vol, vol_63, dist_52w_high, spy_ret_63, ret_63, spy_ret_21, ret_126, ret_21, insider_avg_abn, insider_prior_buys, insider_hit_rate, log_value",0.5553453143699649,0.5287071071984792,0.4926556991774383
+27,all,0.5521265751768959,0.5277517996226233,0.48678025851938894
